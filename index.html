@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simon Game</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root{
+            --card-bg:#1f2937;
+            --panel-bg:#111827;
+            --accent:rgba(99,102,241,0.12);
+        }
+        body{background:linear-gradient(180deg,#0f172a 0%, #0b0b0b 100%);}
+        .grid-item{aspect-ratio:1/1;width:100%;border-radius:0.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(2,6,23,0.6);transition:transform 180ms ease, box-shadow 180ms ease, filter 180ms ease}
+        .grid-item:active{transform:scale(0.98)}
+        .grid-wrapper{max-width:480px;width:100%}
+        .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:1rem;padding:1rem;box-shadow:0 14px 40px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03)}
+        .score{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:0.5rem 0.75rem;border-radius:0.5rem}
+        .glow{filter:drop-shadow(0 8px 28px rgba(59,130,246,0.32));transform:scale(1.12)}
+        .disabled{pointer-events:none;opacity:0.6}
+        .modal-backdrop{backdrop-filter:blur(6px)}
+        .btn-primary{background:linear-gradient(180deg,#374151,#1f2937);border:1px solid rgba(255,255,255,0.04)}
+        .hint{font-size:0.85rem;color:#cbd5e1}
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="grid-wrapper w-full">
+        <div class="card mx-auto max-w-md">
+            <div class="flex items-center justify-between mb-4">
+                <h1 class="text-white text-center text-xl font-extrabold leading-tight">Simon — Memory Game</h1>
+                <div class="score text-sm text-white font-medium">Score: <span id="score">0</span> | Round: <span id="round">1</span></div>
+            </div>
+            <div class="mb-3 text-center hint">Watch the sequence, then repeat it. Click Start to begin.</div>
+            <div id="game-area" class="bg-gradient-to-b from-neutral-900 to-neutral-800 rounded-xl p-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div><div id="box1" class="grid-item bg-red-600" data-color="red"></div></div>
+                    <div><div id="box2" class="grid-item bg-green-600" data-color="green"></div></div>
+                    <div><div id="box3" class="grid-item bg-blue-600" data-color="blue"></div></div>
+                    <div><div id="box4" class="grid-item bg-yellow-400" data-color="yellow"></div></div>
+                </div>
+                <div class="mt-6">
+                    <button id="btn" class="w-full py-2 rounded-lg text-white font-semibold btn-primary">Start Game</button>
+                </div>
+            </div>
+            <div id="controls" class="mt-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button id="restart" class="py-2 px-3 rounded-lg text-sm text-white btn-primary">Restart</button>
+                    <button id="strict" class="py-2 px-3 rounded-lg text-sm text-white btn-primary">Strict: Off</button>
+                </div>
+                <div class="text-sm text-gray-300">Best: <span id="best">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center">
+        <div class="bg-neutral-900 rounded-xl p-6 w-80 text-center shadow-xl border border-neutral-800">
+            <p id="modal-text" class="text-white text-lg font-semibold"></p>
+            <div class="mt-4">
+                <button id="modal-btn" class="py-2 px-4 rounded-lg btn-primary text-white">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>
